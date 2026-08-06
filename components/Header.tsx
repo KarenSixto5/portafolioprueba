@@ -16,7 +16,7 @@ export default function Header() {
             href="#top"
             className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
           >
-            Tu Nombre
+            Karen Sixto
           </a>
           <nav className="flex items-center gap-4 sm:gap-6">
             {navLinks.map((link) => (

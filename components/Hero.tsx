@@ -16,7 +16,7 @@ export default function Hero() {
           </p>
 
           <h1 className="font-accent text-5xl italic text-zinc-50 sm:text-6xl md:text-7xl">
-            Tu Nombre
+            Karen Sixto
           </h1>
 
           <p className="text-xl leading-relaxed text-zinc-300 sm:text-2xl">

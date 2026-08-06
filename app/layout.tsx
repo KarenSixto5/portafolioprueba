@@ -18,7 +18,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Tu Nombre — Product & UX/UI Designer",
+  title: "Karen Sixto — Product & UX/UI Designer",
   description:
     "Product Designer y UX/UI Designer especializada en fintech, sistemas de diseño y arquitectura de componentes.",
 };
