@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Playfair_Display } from "next/font/google";
 import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -13,7 +13,7 @@ const figtree = Figtree({
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  style: ["italic"],
+  style: ["normal", "italic"],
   weight: ["400", "500", "600"],
 });
 
@@ -27,12 +27,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${figtree.variable} ${playfairDisplay.variable} h-full scroll-smooth antialiased`}
+      className={`${figtree.variable} ${playfairDisplay.variable} h-full antialiased`}
+      data-theme="dark"
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-white text-zinc-950 dark:bg-black dark:text-zinc-50">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col">
         <Header />
         <main className="flex-1">{children}</main>
-        <Footer />
       </body>
     </html>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { FLOWER_HOVER_EVENT } from "./FlowerField";
 
 interface Star {
   x: number;
@@ -44,8 +45,13 @@ export default function GalaxyBackground() {
     let rafId = 0;
     let lastTime = 0;
     let timeSinceLastMeteor = 0;
-    let nextMeteorDelay = randomBetween(2500, 6000);
+    let nextMeteorDelay = randomBetween(800, 2000);
     let running = false;
+    let flowersHovered = false;
+
+    // Lluvia de estrellas mientras el cursor está sobre las flores
+    const meteorDelay = () =>
+      flowersHovered ? randomBetween(150, 400) : randomBetween(1000, 3000);
 
     const buildStars = () => {
       const isMobile = width < 640;
@@ -75,7 +81,7 @@ export default function GalaxyBackground() {
     };
 
     const spawnMeteor = () => {
-      if (meteors.length >= 2) return;
+      if (meteors.length >= (flowersHovered ? 9 : 4)) return;
       const angle = randomBetween((25 * Math.PI) / 180, (40 * Math.PI) / 180);
       const speed = randomBetween(500, 750);
       const startX = randomBetween(-0.1 * width, 0.85 * width);
@@ -160,7 +166,7 @@ export default function GalaxyBackground() {
         if (timeSinceLastMeteor >= nextMeteorDelay) {
           spawnMeteor();
           timeSinceLastMeteor = 0;
-          nextMeteorDelay = randomBetween(2500, 7000);
+          nextMeteorDelay = meteorDelay();
         }
         drawMeteors(dt);
       }
@@ -188,8 +194,20 @@ export default function GalaxyBackground() {
       start();
     }
 
-    const handleResize = () => resize();
-    window.addEventListener("resize", handleResize);
+    // También detecta cuando el canvas aparece al pasar a modo oscuro
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      if (prefersReducedMotion) drawStars(0);
+    });
+    resizeObserver.observe(canvas);
+
+    const handleFlowerHover = (event: Event) => {
+      flowersHovered = (event as CustomEvent<boolean>).detail;
+      timeSinceLastMeteor = 0;
+      // La primera estrella cae de inmediato para que se note la respuesta
+      nextMeteorDelay = flowersHovered ? 0 : meteorDelay();
+    };
+    window.addEventListener(FLOWER_HOVER_EVENT, handleFlowerHover);
 
     const handleVisibility = () => {
       if (document.hidden) {
@@ -217,7 +235,8 @@ export default function GalaxyBackground() {
 
     return () => {
       stop();
-      window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
+      window.removeEventListener(FLOWER_HOVER_EVENT, handleFlowerHover);
       document.removeEventListener("visibilitychange", handleVisibility);
       observer?.disconnect();
     };
@@ -226,7 +245,7 @@ export default function GalaxyBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 h-full w-full"
+      className="absolute inset-0 hidden h-full w-full dark:block"
       aria-hidden="true"
     />
   );
