@@ -1,7 +1,5 @@
 import type { CaseStudy } from "../types";
-import ejemploOnboardingDigital from "./ejemplo-onboarding-digital";
-import ejemploDesignSystem from "./ejemplo-design-system";
-import ejemploInvestigacionUsuarios from "./ejemplo-investigacion-usuarios";
+import obsidianUi from "./obsidian-ui";
 
 /**
  * Para agregar un nuevo case study:
@@ -9,10 +7,6 @@ import ejemploInvestigacionUsuarios from "./ejemplo-investigacion-usuarios";
  * 2. Impórtalo aquí y agrégalo al arreglo `caseStudies`.
  * No es necesario tocar componentes ni páginas.
  */
-const caseStudies: CaseStudy[] = [
-  ejemploOnboardingDigital,
-  ejemploDesignSystem,
-  ejemploInvestigacionUsuarios,
-];
+const caseStudies: CaseStudy[] = [obsidianUi];
 
 export default caseStudies;

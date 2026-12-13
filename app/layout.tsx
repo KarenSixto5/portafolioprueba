@@ -13,7 +13,7 @@ const figtree = Figtree({
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: ["italic"],
   weight: ["400", "500", "600"],
 });
 

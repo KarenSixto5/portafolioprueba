@@ -13,7 +13,8 @@ export default function SkyPage({ children, align = "center" }: SkyPageProps) {
 
   return (
     <section
-      className={`sky-page relative flex min-h-screen overflow-hidden ${
+      // overflow-clip (y no hidden) permite que haya elementos fijos al hacer scroll
+      className={`sky-page relative flex min-h-screen overflow-clip ${
         // El navbar termina a 68px en móvil y a 80px en pantallas más anchas
         // pb-44 deja el sol/luna (abajo a la derecha) debajo del contenido en pantallas anchas
         top ? "items-start pt-[108px] pb-24 sm:pt-[120px] sm:pb-44" : "items-center pt-48 pb-20 sm:pt-44"
