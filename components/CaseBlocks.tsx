@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CaseBlock, CaseListItem } from "@/content/types";
+import ZoomableImage from "./ZoomableImage";
 
 function ListItem({ item }: { item: CaseListItem }) {
   if (typeof item === "string") return <li>{item}</li>;
@@ -76,14 +77,16 @@ function Block({ block }: { block: CaseBlock }) {
           <div className="liquid-glass glass-soft rounded-3xl p-2.5">
             {block.src ? (
               // Ancho completo; el alto se ajusta a la proporción de cada imagen
-              <Image
-                src={block.src}
-                alt={block.caption}
-                width={1600}
-                height={1000}
-                sizes="(min-width: 1024px) 720px, 100vw"
-                className="h-auto w-full rounded-2xl"
-              />
+              <ZoomableImage src={block.src} alt={block.caption} className="block w-full rounded-2xl">
+                <Image
+                  src={block.src}
+                  alt={block.caption}
+                  width={1600}
+                  height={1000}
+                  sizes="(min-width: 1024px) 720px, 100vw"
+                  className="h-auto w-full rounded-2xl"
+                />
+              </ZoomableImage>
             ) : (
               <div className="flex aspect-video flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/25 bg-white/5">
                 <svg

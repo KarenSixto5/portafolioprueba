@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Playfair_Display } from "next/font/google";
 import Header from "@/components/Header";
+import InlineScript from "@/components/InlineScript";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -32,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <InlineScript html={themeInitScript} />
       </head>
       <body className="flex min-h-full flex-col">
         <Header />

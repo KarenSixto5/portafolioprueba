@@ -3,6 +3,7 @@ import type { CaseStudy } from "@/content/types";
 import CaseStudySections from "./CaseStudySections";
 import ProjectCover from "./ProjectCover";
 import SkyPage from "./SkyPage";
+import ZoomableImage from "./ZoomableImage";
 
 function Icon({ children }: { children: React.ReactNode }) {
   return (
@@ -97,6 +98,17 @@ export default function ProjectDetail({
   const { title, summary, year, role, website, figmaUrl, mockupImage, coverImage, sections } =
     project;
 
+  const mockup = mockupImage ?? coverImage;
+  const mockupView = (
+    <ProjectCover
+      src={mockup}
+      alt={`Mockup del proyecto ${title}`}
+      index={index}
+      sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
+      placeholderLabel="Mockup próximamente"
+    />
+  );
+
   return (
     <SkyPage align="top">
       <Link
@@ -122,13 +134,17 @@ export default function ProjectDetail({
       <div className="mt-4 grid gap-6 md:grid-cols-2 md:items-center md:gap-10">
         <div className="liquid-glass glass-soft rounded-3xl p-2.5">
           <div className="relative aspect-[3/2] overflow-hidden rounded-2xl">
-            <ProjectCover
-              src={mockupImage ?? coverImage}
-              alt={`Mockup del proyecto ${title}`}
-              index={index}
-              sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
-              placeholderLabel="Mockup próximamente"
-            />
+            {mockup ? (
+              <ZoomableImage
+                src={mockup}
+                alt={`Mockup del proyecto ${title}`}
+                className="absolute inset-0"
+              >
+                {mockupView}
+              </ZoomableImage>
+            ) : (
+              mockupView
+            )}
           </div>
         </div>
 

@@ -1,22 +1,22 @@
 import type { CaseStudy } from "../types";
 
 /**
- * Imágenes: guárdalas en /public/proyectos/obsidian-ui y agrega su ruta en
- * `src`, por ejemplo: src: "/proyectos/obsidian-ui/portada.png".
+ * Imágenes: guárdalas en /public/proyectos/banca-en-linea y agrega su ruta en
+ * `src`, por ejemplo: src: "/proyectos/banca-en-linea/portada.png".
  * Mientras un bloque no tenga `src`, se muestra un espacio reservado.
  */
 const caseStudy: CaseStudy = {
-  slug: "obsidian-ui",
+  slug: "banca-en-linea",
   order: 1,
-  title: "Obsidian UI",
+  title: "Banca en Línea",
   summary:
     "Un design system accesible para banca digital: llevó una nueva identidad de marca a productos digitales y sentó una base ordenada y escalable para un banco mexicano.",
   role: "Product Designer y líder de Design Systems",
   client: "Banco mexicano",
   year: "2024 – 2026",
   tags: ["Design Systems", "Accesibilidad", "Figma"],
-  coverImage: "/proyectos/obsidian-ui/portada.webp",
-  mockupImage: "/proyectos/obsidian-ui/mockup-banca-en-linea.webp",
+  coverImage: "/proyectos/banca-en-linea/portada.webp",
+  mockupImage: "/proyectos/banca-en-linea/mockup-banca-en-linea.webp",
   sections: [
     {
       id: "resumen",
@@ -24,7 +24,7 @@ const caseStudy: CaseStudy = {
       blocks: [
         {
           type: "text",
-          text: "Una banca en línea difícil de usar y un nuevo centro de negocios coincidieron en el mismo momento. Lideré la creación de Obsidian UI, el design system que llevó una nueva identidad de marca a productos digitales y que sentó una base accesible, ordenada y escalable para toda la operación digital de un banco mexicano.",
+          text: "Una banca en línea difícil de usar y un nuevo centro de negocios coincidieron en el mismo momento. Lideré la creación del design system que llevó una nueva identidad de marca a productos digitales y que sentó una base accesible, ordenada y escalable para toda la operación digital de un banco mexicano.",
         },
       ],
     },
@@ -75,7 +75,7 @@ const caseStudy: CaseStudy = {
         {
           type: "image",
           caption: "Pantalla de cuentas y pantalla de acceso de la versión anterior.",
-          src: "/proyectos/obsidian-ui/version-anterior.webp",
+          src: "/proyectos/banca-en-linea/version-anterior.webp",
         },
       ],
     },
@@ -127,6 +127,64 @@ const caseStudy: CaseStudy = {
             { lead: "Funcional antes que decorativo.", text: "Si algo se ve bien pero no se entiende, no entra." },
             { lead: "Claridad en cada estado.", text: "El usuario siempre sabe qué pasó y qué sigue." },
           ],
+        },
+      ],
+    },
+    {
+      id: "metodologia",
+      label: "Metodología",
+      blocks: [
+        {
+          type: "text",
+          text: "Seguimos el modelo de Doble Diamante: dos ciclos de abrir y cerrar, primero para entender bien el problema y después para diseñar y validar la solución. No fue un proceso lineal; regresamos a etapas anteriores cada vez que una prueba o una revisión nos mostraba algo nuevo.",
+        },
+        {
+          type: "table",
+          head: ["Fase", "Qué hicimos", "Resultado"],
+          rows: [
+            [
+              "1.\u00a0Descubrir",
+              "Auditoría de la banca en línea anterior; revisión de los problemas de uso que reportaban los clientes; benchmark de bancas y productos empresariales; análisis del nuevo branding con Marketing",
+              "Inventario de problemas de accesibilidad, consistencia y usabilidad",
+            ],
+            [
+              "2.\u00a0Definir",
+              "Priorización de hallazgos; definición de usuarios por rol (administrador, tesorero, operador); objetivos y principios del sistema; criterios de accesibilidad con WCAG AA como referencia",
+              "Un reto claro y criterios para evaluar cada decisión",
+            ],
+            [
+              "3.\u00a0Desarrollar",
+              "Foundations, tokens y componentes; exploraciones de flujos clave; prototipos con Claude que simulaban el entorno real del Business Center para cada rol",
+              "Un sistema y flujos listos para probar",
+            ],
+            [
+              "4.\u00a0Entregar",
+              "Pruebas de accesibilidad; pruebas con usuarios reales sobre los prototipos; iteración; documentación, handoff a desarrollo y proceso de gobernanza",
+              "Un sistema validado y adoptado por los equipos",
+            ],
+          ],
+        },
+        { type: "subtitle", text: "Prototipos con IA para probar con usuarios reales" },
+        {
+          type: "text",
+          text: "Una parte importante de la validación fueron los prototipos construidos con Claude. En lugar de mostrar pantallas estáticas, generamos prototipos funcionales que simulaban el entorno real del Business Center, con datos y navegación coherentes para cada rol. Esto nos permitió:",
+        },
+        {
+          type: "list",
+          items: [
+            "Probar flujos completos con usuarios reales antes de llegar a desarrollo.",
+            "Comparar la experiencia de distintos roles sin construir cada variante a mano.",
+            "Iterar rápido: un cambio en el diseño se reflejaba en el prototipo en poco tiempo.",
+          ],
+        },
+        {
+          type: "text",
+          text: "Las pruebas mostraron si los usuarios entendían la nueva propuesta y dónde se atoraban, y esos hallazgos regresaron al sistema como ajustes en componentes y flujos.",
+        },
+        {
+          type: "image",
+          caption:
+            "Diagrama del Doble Diamante con las actividades de cada fase, y una captura del prototipo funcional por rol.",
         },
       ],
     },
@@ -235,7 +293,7 @@ const caseStudy: CaseStudy = {
       blocks: [
         {
           type: "text",
-          text: "El Business Center fue el primer producto construido sobre Obsidian UI. El plan era por fases: empezar con un centro de negocios sencillo y, a partir de ahí, evolucionar los flujos que ya existían en la banca en línea.",
+          text: "El Business Center fue el primer producto construido sobre el nuevo design system. El plan era por fases: empezar con un centro de negocios sencillo y, a partir de ahí, evolucionar los flujos que ya existían en la banca en línea.",
         },
         { type: "text", text: "Diseñamos los flujos principales de un usuario empresarial:" },
         {
@@ -270,7 +328,7 @@ const caseStudy: CaseStudy = {
         },
         {
           type: "table",
-          head: ["Criterio", "Propuesta externa", "Versión con Obsidian UI"],
+          head: ["Criterio", "Propuesta externa", "Versión con el design system"],
           rows: [
             ["Colores conectados a tokens", "2%", "85%"],
             ["Componentes de la librería", "Minoría; la mayoría locales", "Todos"],
