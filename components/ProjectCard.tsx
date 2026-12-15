@@ -37,7 +37,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </h2>
         <p className="mt-2 text-[13px] leading-snug font-semibold text-ink">{client}</p>
         <p className="mt-1 text-[13px] leading-snug text-ink-soft">
-          {role}, {year}
+          {year ? `${role}, ${year}` : role}
         </p>
       </div>
     </article>

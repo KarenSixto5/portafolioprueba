@@ -160,7 +160,7 @@ export default function ProjectDetail({
       <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         <InfoTile
           label="Año"
-          value={year}
+          value={year ?? "No disponible"}
           icon={
             <Icon>
               <rect x="3.5" y="5" width="17" height="15.5" rx="3" />

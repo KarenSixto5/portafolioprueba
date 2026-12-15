@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { CaseBlock, CaseListItem } from "@/content/types";
+import ImageSlider from "./ImageSlider";
 import ZoomableImage from "./ZoomableImage";
 
 function ListItem({ item }: { item: CaseListItem }) {
@@ -71,9 +72,12 @@ function Block({ block }: { block: CaseBlock }) {
         </div>
       );
 
+    case "slider":
+      return <ImageSlider images={block.images} showCaptions={block.showCaptions} />;
+
     case "image":
       return (
-        <figure className="py-2">
+        <figure className={`py-2 ${block.small ? "mx-auto max-w-[17rem]" : ""}`}>
           <div className="liquid-glass glass-soft rounded-3xl p-2.5">
             {block.src ? (
               // Ancho completo; el alto se ajusta a la proporción de cada imagen
@@ -107,7 +111,9 @@ function Block({ block }: { block: CaseBlock }) {
               </div>
             )}
           </div>
-          <figcaption className="mt-2 text-sm leading-snug italic">{block.caption}</figcaption>
+          {!block.hideCaption && (
+            <figcaption className="mt-2 text-sm leading-snug italic">{block.caption}</figcaption>
+          )}
         </figure>
       );
   }

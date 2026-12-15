@@ -8,8 +8,16 @@ export type CaseBlock =
   | { type: "list"; ordered?: boolean; items: CaseListItem[] }
   /** La primera celda de cada fila funciona como su encabezado */
   | { type: "table"; head?: string[]; rows: string[][] }
-  /** Sin `src` se muestra un espacio reservado; `caption` describe la imagen */
-  | { type: "image"; caption: string; src?: string };
+  /** Sin `src` se muestra un espacio reservado; `caption` describe la imagen; `small` la muestra más angosta y centrada; `hideCaption` oculta el pie de foto (queda como descripción para lectores de pantalla) */
+  /** Carrusel de imágenes verticales (pantallas), cada una con su pie de foto */
+  | {
+      type: "slider";
+      /** Si es `false` no se muestran los pies de foto (el texto sigue como descripción para lectores de pantalla) */
+      showCaptions?: boolean;
+      /** `width` y `height` son el tamaño de la imagen: las horizontales ocupan todo el ancho y las verticales una columna angosta */
+      images: { src: string; caption: string; width?: number; height?: number }[];
+    }
+  | { type: "image"; caption: string; src?: string; small?: boolean; hideCaption?: boolean };
 
 export interface CaseSection {
   id: string;
@@ -32,7 +40,8 @@ export interface CaseStudy {
   role: string;
   /** Empresa o producto, ej. "Banco Azteca" */
   client: string;
-  year: string;
+  /** Si no se conoce, se omite y se muestra "No disponible" */
+  year?: string;
   tags: string[];
   /** Ruta de la imagen de portada dentro de /public, ej. "/case-studies/onboarding-cover.png" */
   coverImage?: string;
